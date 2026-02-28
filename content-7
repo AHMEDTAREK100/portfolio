@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed&nbsp;Tarek&nbsp;| Digital Storyteller</title>
+    <!-- Importing Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+         * Global styles and CSS variables
+         *
+         * We lean into 2026 design trends by embracing a dark, mood‑mode base with
+         * vibrant accents.  A deep charcoal background conveys professionalism
+         * while teal and electric cyan accents signal innovation and precision.
+         * These colours echo research showing that earthy greens and blue‑greens
+         * increase trust among younger users【910308271136933†L220-L234】 and that
+         * charcoal paired with electric cyan is used by fintech brands to
+         * communicate “trust through precision”【910308271136933†L332-L336】.
+         */
+        :root {
+            --bg-dark: #0B0D10;         /* primary background */
+            --surface-dark: #151A21;    /* section surfaces */
+            --border-dark: #273140;     /* subtle borders */
+            --text-light: #E9EEF5;      /* high contrast text */
+            --accent-cyan: #40E0FF;     /* electric cyan for CTAs */
+            --accent-teal: #316263;     /* transformative teal for eco‑digital trust */
+            --accent-green: #7EBC59;    /* secondary green accent */
+            --glass-bg: rgba(255, 255, 255, 0.05); /* glassmorphism background */
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        h1 {
+            font-size: 3.2rem;
+            letter-spacing: 1px;
+        }
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin: 0.5rem 0;
+            font-weight: 300;
+            color: var(--text-light);
+        }
+        /* Navigation bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(11, 13, 16, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+        nav .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            font-family: 'Playfair Display', serif;
+        }
+        /* Hero section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('landing_page_assets/hero.png');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.7);
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(64,224,255,0.4), rgba(49,98,99,0.4) 60%, rgba(11,13,16,0.8));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content .tagline {
+            font-size: 1.4rem;
+            margin-top: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        .hero .cta {
+            margin-top: 2rem;
+            display: inline-block;
+            padding: 0.8rem 1.6rem;
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .hero .cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(64,224,255,0.4);
+        }
+        /* Section layout */
+        .section {
+            padding: 4rem 1.5rem;
+            position: relative;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -0.3rem;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-cyan));
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        /* About Section */
+        #about p {
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+        /* Skills Section */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .skill-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-cyan);
+        }
+        .skill-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            opacity: 0.9;
+        }
+        /* Case Study Section */
+        .case-study {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+        }
+        .case-study h3 {
+            color: var(--accent-green);
+        }
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(180deg, var(--surface-dark) 0%, var(--bg-dark) 100%);
+            border-top: 1px solid var(--border-dark);
+        }
+        #contact .contact-content {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        #contact a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        #contact a:hover {
+            text-decoration: underline;
+        }
+        #contact .cta-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.7rem 1.4rem;
+            background: var(--accent-teal);
+            color: var(--bg-dark);
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        #contact .cta-btn:hover {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(64,224,255,0.4);
+        }
+        /* Wavy SVG separators */
+        .wave {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 100%;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .hero {
+                height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Ahmed Tarek</div>
+        <div class="menu">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#case-study">Case Study</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Digital Storyteller</h1>
+            <p class="tagline">Crafting compelling content that drives engagement and growth</p>
+            <a class="cta" href="#contact">Let’s Connect</a>
+        </div>
+        <!-- Wavy separator at bottom of hero -->
+        <div class="wave" style="bottom: -1px;">
+            <svg viewBox="0 0 500 120" preserveAspectRatio="none">
+                <path d="M0,80 C120,100 280,40 500,80 L500,120 L0,120 Z" fill="var(--bg-dark)"></path>
+            </svg>
+        </div>
+    </header>
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p>I am an experienced digital marketer and social media manager with a passion for crafting compelling content that connects brands with their audiences. Having managed social media channels and developed content strategies, I excel at telling brand stories that resonate and drive engagement.</p>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills" class="section" style="background: var(--surface-dark);">
+        <div class="container">
+            <h2 class="section-title">Key Skills</h2>
+            <div class="skills">
+                <div class="skill-card">
+                    <h3>Social‑Media Management</h3>
+                    <p>Developing content calendars, scheduling posts, and engaging with communities.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Copywriting</h3>
+                    <p>Writing clear, persuasive copy for social posts, blog articles and marketing campaigns.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Video Editing</h3>
+                    <p>Producing and editing short videos tailored for social platforms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Case Study Section -->
+    <section id="case-study" class="section">
+        <div class="container">
+            <h2 class="section-title">Case Study: Social Media Engagement Boost</h2>
+            <div class="case-study">
+                <h3>Challenge</h3>
+                <p>A brand’s social media profiles were receiving little engagement and few views.</p>
+                <h3>Strategy</h3>
+                <p>I created a targeted content calendar, defined key audience personas, and planned posts that addressed each segment’s interests and pain points.</p>
+                <h3>Execution</h3>
+                <p>Over the course of a week, I produced tailored content and posted consistently across platforms, optimising each post for time and format.</p>
+                <h3>Results</h3>
+                <p>Within one week the brand saw a <strong>76.7&nbsp;% increase</strong> in views and engagement, and leads began to increase steadily thereafter.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <p>Interested in working together? Let’s connect and discuss how I can help elevate your brand’s presence.</p>
+                <p>Email: <a href="mailto:Almohamady504@gmail.com">Almohamady504@gmail.com</a></p>
+                <p>Phone: <a href="tel:+201020763002">+20&nbsp;102&nbsp;076&nbsp;3002</a></p>
+                <a class="cta-btn" href="mailto:Almohamady504@gmail.com">Contact Me</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
